@@ -1,1 +1,1 @@
-Welcome to the pique
+Welcome to the pique Wiki!
