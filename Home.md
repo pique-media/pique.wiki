@@ -1,1 +1,1 @@
-Welcome to the pique [Setting up Play Framework](https://www.playframework.com/documentation/2.5.x/Installing)
+Welcome to the pique
