@@ -7,6 +7,7 @@
 ##Detailed Design
 
 * [Data Tier](https://github.com/pique-media/pique/wiki/Data-Tier)
+* [Sorting Node](https://github.com/pique-media/pique/wiki/Sorting-Node)
 
 ##Documentation
 
