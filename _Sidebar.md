@@ -4,14 +4,15 @@
 
 * [Home](https://github.com/pique-media/pique/wiki/)
 
+##Documentation
+
+* [Requirements Vision and Scope](https://github.com/pique-media/pique/wiki/Requirements-Vision-and-Scope)
+* [Test Plan](https://github.com/pique-media/pique/wiki/Test-Plan)
+
 ##Detailed Design
 
 * [Data Tier](https://github.com/pique-media/pique/wiki/Data-Tier)
 * [Sorting Node](https://github.com/pique-media/pique/wiki/Sorting-Node)
-
-##Documentation
-
-* [Test Plan](https://github.com/pique-media/pique/wiki/Test-Plan)
 
 ##Set-Up & Tools
 
