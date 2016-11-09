@@ -7,6 +7,7 @@
 ##Documentation
 
 * [Requirements Vision and Scope](https://github.com/pique-media/pique/wiki/Requirements-Vision-and-Scope)
+* [High Level Design](https://github.com/pique-media/pique/wiki/High-Level-Design)
 * [Test Plan](https://github.com/pique-media/pique/wiki/Test-Plan)
 
 ##Detailed Design
