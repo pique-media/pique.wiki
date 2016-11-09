@@ -1,6 +1,4 @@
-# Validation &amp; Test Plan
-
-## Introduction
+# Introduction
 
 Pique is an automated engine for gathering, sorting, and displaying trending web content. It is designed to streamline content consumption, allowing users to access top and trending content from multiple social media platforms quickly.
 
@@ -8,9 +6,7 @@ Content is queried from multiple sources and streamed into a Redis data queue, s
 
 ##
 
-##
-
-## Verification Strategy
+# Verification Strategy
 
 Our product is being developed to meet a perceived need based on our understanding of the way that many users interact with social media. This is the need to be able to quickly view the most relevant (top, trending, or hashtag-related) posts on social media at that moment. In order to ensure that our product is actually meeting this need for the users, we will need to get regular feedback from our targeted user base regarding the usability and helpfulness of our product. This will include feedback on the content we're providing (is it the content they want to see) as well as how easy and intuitive our site is to use.
 
@@ -28,11 +24,11 @@ Hopefully receiving and using this feedback from our targeted user base during d
 
 ##
 
-## Non-functional Testing &amp; Results
+# Non-functional Testing &amp; Results
 
 A list of the Pique's non-functional requirements, as outlined in our Requirements &amp; Use Cases document is listed below, followed by a test plan to address each.
 
-### Performance Requirements
+## Performance Requirements
 
 1. Pique must provide users with content access at a lower latency (from content creation to consumption) than accessing each individual social media site for the same trending content
 
@@ -65,7 +61,7 @@ The remaining three non-functional requirements are purely related to the desire
 
 Where upon iteration n we have decided that our performance either meets our goals or cannot reasonably be improved further within the project budget constraints.
 
-### Software Quality Attributes
+## Software Quality Attributes
 
 1. We will need to keep in mind adaptability for adding future media sources that Pique will pull from, or removal of existing social media sources from Pique's lineup
 
@@ -88,13 +84,13 @@ While the application will be intrinsically portable on the Java Virtual Machine
 
 
 
-## Functional Testing Strategy
+# Functional Testing Strategy
 
 Throughout development, we will perform unit, integration, and system tests. Testing tools provided within the Play framework allow us to create integration tests to run alongside unit tests, all of which will be run as part of our deployment test suite. This test suite can be run manually within a development environment, but will also be run with each commit to our remote Github repository on all branches, and when a pull request is made to pull a branch into master in pursuit of Continuous Integration.
 
 At least once a week, the latest master build will be deployed to a remote test environment, on which we will perform longer-term system tests. A fully documented load test at production scale will be performed before release, so that we can understand the limits of our system within the particular production environment.
 
-### Testing Approach
+## Testing Approach
 
 In order to improve software testability, Pique software is designed and developed with the SOCK model for testability in mind. The SOCK model is defined as follows:
 
@@ -109,7 +105,7 @@ Following this model will ensure that Pique testing is simple, streamlined, that
 
 Test cases will be created using a medley of functional test methods, including equivalence class partitioning, boundary value analysis, and combinatorial analysis wherever appropriate. Equivalence class partitioning allows us to break down a large number of potential tests into a subset of meaningful test cases with the same amount of coverage, reducing test redundancy. Boundary value analysis will help us to understand whether methods handle edge cases correctly; we will stick to the 3\*(BC) model — in which each boundary, as well as its left and right neighbors are all tested — wherever possible. In the case that a method has multiple inputs, combinatorial analysis will allow us to pair down test inputs so that we maintain a manageable number of non-redundant test cases.
 
-### Bug Tracking
+## Bug Tracking
 
 In order to streamline development efforts, bugs will be tracked as issues within the Pique Github repository. Bugs are evaluated on two criteria: severity and priority, each with four distinct levels, defined as follows:
 
@@ -126,9 +122,7 @@ Pique development has been divided into four separate &quot;Projects&quot; withi
 
 ##
 
-##
-
-## Adequacy Criterion
+# Adequacy Criterion
 
 Testing of a component evolves as follows:
 
@@ -147,13 +141,13 @@ Testing of a component evolves as follows:
     1. A written guide should be produced that is designed to mimic the automated system tests substituting the mimicked UI actions for actual UI actions
     2. Manual testing should follow the guide systematically and results documented, as to be repeatable and verifiable
 
-###Rationale
+##Rationale
 
 The testing adequacy criterion were designed to maximize the efficiency and capabilities of testing at each level. Unit testing is the quickest and should be done as to ensure a class behaves correctly for all reasonable or reasonably predicted edge case inputs. Once this is complete, we can test interactions between components to ensure they interact as we expect, according to their specifications. That is, we ensure that the components are not just functional, but correctly functional. Finally, once all this is complete we run system tests which imitate use case paths through the system in two ways. The automated component will not use the UI, but imitate the requests it would send in code. The one and only manual component of our testing is the one that involves our UI, testing that it behaves the same way as the automated tests that mimic its behaviour. The reason that we chose to do this is that the comparative cost for the overhead of a UI test framework and code writing (and its inherent fickleness) versus the benefit on our simple UI was deemed unrewarding.
 
-## Test Cases &amp; Results
+# Test Cases &amp; Results
 
-### API Testing
+## API Testing
 
 These tests will check that our APIs are correctly getting data.
 
@@ -177,7 +171,7 @@ Getting Content from Twitter
 
 
 
-### Testing for Sorting Posts
+## Testing for Sorting Posts
 
 These tests will check that the data we get from our APIs is getting correctly sorted into Redis queues.
 
@@ -213,7 +207,7 @@ Identifying and Searching by Other (Not Top) Hashtags
 
 
 
-### Testing for Parsing and Displaying Data
+## Testing for Parsing and Displaying Data
 
 These tests will check that our post data is getting correctly received from Redis and displayed on the webpage.
 
@@ -222,7 +216,7 @@ These tests will check that our post data is getting correctly received from Red
 | 1 | Posts are correctly retrieved | N/A | Post object is correctly retrieved |   |   |   |
 | 2 | Posts are correctly parsed | N/A | A parsed object's fields are all correct |   |   |   |
 
-### UI Testing
+## UI Testing
 
 These tests will check that our UI is working correctly.
 

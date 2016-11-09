@@ -1,20 +1,18 @@
-#Pique Sorting Node
-
 This page outlines the detailed design of Pique's sorting node; the component which ultimately decides what content the 
 user views when using Pique.
 
-##Purpose
+#Purpose
 
 The sorting node is a singleton module within the Pique architecture, which runs periodically to generate a new set of
 data which shall be displayed on the front-end.
 
-##Responsibilities
+#Responsibilities
 
 The sorting node is responsible for parsing all posts gathered, creating a popularity score for each post 
 based on the meta-data gathered, and sorting posts into particular bins based on popularity, change of popularity over
 time (popularity velocity), and by specific hashtags.
 
-##Timing
+#Timing
 
 The sorting node needs to operate periodically. While this could be done on a pre-determined schedule, we may see
 irregularities in content production, which could result in a lack of data being displayed in some cases. Instead, we 
@@ -38,7 +36,7 @@ is always the most recently created collection of objects to be displayed. In th
 be displayed (sorting node has not yet successfully run), an empty data set is returned, and the Controller is then
 responsible for informing the user of this particular state.
 
-##Filtering
+#Filtering
 
 The sorting node provides some filtering above that which is performed by the data collectors.
 

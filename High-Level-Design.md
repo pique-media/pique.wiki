@@ -1,6 +1,4 @@
-# High Level Design
-
-## Introduction
+# Introduction
 
 We plan to develop Pique as an application that social media consumers can use to access top and trending content from 
 multiple sources with minimal latency in one simply executed session. This requires a well-designed, visually pleasing 
@@ -8,7 +6,7 @@ front-end, and a highly efficient back-end.
 
 This document outlines the architecture and high-level design of the Pique system.
 
-## System Architecture and Rationale
+# System Architecture and Rationale
 
 The Pique system architecture is based on the Model View Controller Application model, where the data within the model 
 is populated asynchronously by a Pipe and Filter sub-architecture.
@@ -29,7 +27,7 @@ https://developer.chrome.com/apps/app_frameworks
 
 https://msdn.microsoft.com/en-us/library/dn568100.aspx_
 
-### Overview
+## Overview
 
 The major components of our system are as follows:
 1. Website to display top and trending social media posts
@@ -38,7 +36,7 @@ The major components of our system are as follows:
 4. Data collectors that gather posts from major social media sites via their APIs (Facebook, Twitter, etc.)
 
 
-### Components
+## Components
 ####Play   
 _https://www.playframework.com/_
 
@@ -48,7 +46,7 @@ to the web application domain to focus on making lightweight and stateless web a
 and adaptable. Play features RESTful API hosting, website templating in Scala (via the Twirl Template Engine), MVC 
 application model, and &#39;services,&#39; Play&#39;s version of always-on worker processes.
 
-####Redis  
+###Redis  
 _http://redis.io/_
 
 Redis is an open-source on-memory data structure store, which can be used as a database, cache, or message store. It 
@@ -56,7 +54,7 @@ supports automatic eviction (Least Recently Used), persistence to disk, automati
 time-to-live, multiple queue streams, and the ability to publish or subscribe to specific streams. Open-source libraries 
 exist to interface with Redis in multiple languages, including Java and Scala.
 
-####External APIs 
+###External APIs 
 _https://developers.facebook.com/        https://dev.twitter.com/rest/public_
 
 The data for our system is provided by other social media applications such as Facebook and Twitter. APIs for these 
@@ -64,21 +62,19 @@ platforms tend are RESTful interfaces that allow us to query for publicly availa
 Other additional social media sources may have non-REST APIs and should be supported by our system&#39;s generic types 
 if needed.
 
-####Bootstrap  
+###Bootstrap  
 _https://http://getbootstrap.com/_
 
 Bootstrap is a front-end framework for HTTP, CSS, and JavaScript designed to streamline front-end development. It boasts 
 dynamically adjusted layout, making web applications responsive to the client device&#39;s characteristics.
 
-####Docker  
+###Docker  
 _https://www.docker.com/_
 
 Docker is a software containerization platform built for automation of development on linux platforms. It will allow us 
 to deploy Pique components quickly and easily.
 
-
-
-## Data
+# Data
 
 Pique operates on a single non-relational set of individual data entities, and thus maintains a simple 
 Entity-Relationship model, as follows:
@@ -104,7 +100,7 @@ hashtag.
 The remaining information contained in a Post entity will be used by the front-end to display the content and related 
 information of the post among other posts.
 
-###Protocol Buffers (Protobufs) 
+##Protocol Buffers (Protobufs) 
 _https://developers.google.com/protocol-buffers/_
 
 Protocol Buffers is a method of serializing structured data, developed by Google, designed to be smaller and faster than 
@@ -112,12 +108,12 @@ XML. Extensible data structures are converted to binary data streams, allowing f
 transmission between components. Post entities will be stored in protobuf format throughout the Pique system.
 
 
-##Medium-Grade Design
+#Medium-Grade Design
 
 This section outlines the details of each component of the Pique architecture in more detail. For an even more detailed
 design of specific components, see the corresponding **Detailed Design** page.
 
-###Class Diagram
+##Class Diagram
 
 The class diagram for our system is shown here:
 
@@ -125,18 +121,18 @@ The class diagram for our system is shown here:
 
 \*\* _This will be extended with the implementation of additional features_
 
-###Components
+##Components
 
 A descripton of how each component will fit into the system, and some information about its responsibilities within the
 Pique architecture.
 
-####Data Consumer
+###Data Consumer
 
 There will be a class that will communicate with each of the external social media APIs to fetch new data. We are 
 planning on implementing basic functionality to consume content from Facebook and Twitter, but a general class 
 structure will allow us to extend to other services in the future.
 
-####Redis
+###Redis
 
 A server running Redis will be used for two different data store models within the Pique architecture, as follows:
 
@@ -145,33 +141,33 @@ to a source site.
 * **Content Display Queue:** A set of posts sorted by popularity index or trending index, to be generated by the 
 sorting node.
 
-####Sorting Node
+###Sorting Node
 
 A Play framework service which pulls posts from multiple post streams and evaluates content based on similarity and 
 available popularity metrics, or by a specific hashtag keyword.
 
-####Backend API
+###Backend API
 
 A class containing basic functionality to mediate between the front-end and Redis server and fetch post data when 
 requested.
 
-####Website UI
+###Website UI
 
 This class will contain the main UI that will display the posts, and let the user sort them according to three specific 
 views: top, trending, or hashtag.
 
-##Detailed Data Flow Diagram
+#Detailed Data Flow Diagram
 
 The following diagram shows the flow of data — both requests and data entities — throughout the Pique architecture.
 
 ![](http://i.imgur.com/eT2czpI.png)
 
-##GUI
+#GUI
 
 The user interface is built using Scala-based HTML Templates, using the Twirl Template Engine (which is built into the 
 Play Framework), and uses the Bootstrap Framework.
 
-###Basic Feed View
+##Basic Feed View
 
 This is the view the user will see upon loading the landing page.
 
@@ -183,7 +179,7 @@ A scrolling list of top hashtags is displayed to the left of these options, and 
 containing the particular hashtag.
 
 
-###Expanded Posts View
+##Expanded Posts View
 
 When a user clicks on a post to access it in more detail, the post expands on the right hand side of the window, and the remaining content is compressed to the left hand side of the window, as below:
 

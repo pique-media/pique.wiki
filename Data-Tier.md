@@ -1,5 +1,3 @@
-#Pique Data Tier
-
 This page outlines how we've chosen to store and transmit data throughout the Pique architecture.
 
 From the start, we knew we needed to be able to store a large amount of data, and that we needed to access it very 

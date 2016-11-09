@@ -1,15 +1,13 @@
-#Requirements, Vision, and Scope
+#Product Vision Statement
 
-##Product Vision Statement
-
-###Motivation / Opportunity 
+##Motivation / Opportunity 
 The Pique web application will be an automated engine for trending web content, 
 displaying the top content across several platforms in one space. Pique will save users time and the users will know 
 that they are able to keep up with the current trending content from platforms on which they may not be active 
 (Facebook, Twitter, etc.) with minimal latency. This will be highly desirable as more and more social media platforms 
 emerge and it becomes time consuming to keep up with them all individually.
 
-####Problem Statement
+###Problem Statement
 
 | The problem of | Popular and trending content across several sites being difficult to access and time consuming to keep up with |
 | --- | --- |
@@ -17,7 +15,7 @@ emerge and it becomes time consuming to keep up with them all individually.
 | the impact of which is | Wasted time and disinterest from seeing repeated content |
 | a successful solution would be | A web or mobile application that automatically aggregates popular and rapidly trending content and displays it in a collective space. |
 
-###Product Position Statement
+##Product Position Statement
 
 | For | Social media consumers |
 | --- | --- |
@@ -27,12 +25,12 @@ emerge and it becomes time consuming to keep up with them all individually.
 | Unlike | Hootsuite, Flipboard |
 | Our Product | Provides trending content from social media on aggregate; not just that which pertains to a particular brand (as Hootsuite does), and more than just trending news stories (as Flipboard does). |
 
-####Users 
+###Users 
 Social media users who want to easily and quickly view the top trending public content each day across all major social 
 media sites. They will be expecting a simple interface where you can immediately view the content, without having to 
 navigate to different places.
 
-####Feature List
+###Feature List
 
 * Top and Trending public posts from Facebook
     * Top = most likes/shares/views
@@ -42,7 +40,7 @@ navigate to different places.
 * Ability to sort by &quot;hashtags&quot; to view other top content with that same tag
 * Filtering to remove too many repeated posts
 
-####Constraints
+###Constraints
 
 * Pique must use open-source libraries
 * Pique must operate affordably
@@ -51,7 +49,7 @@ industry-standard virtual machines such as an Amazon Web Services EC2 instance t
 * Pique must use publicly available API endpoints from a subset of major social media services, and is subject to the 
 limitations set by each of these APIs.
 
-####Scope and Limitations
+###Scope and Limitations
 
 * Features Included:
     * (see feature list)
@@ -60,16 +58,16 @@ limitations set by each of these APIs.
     * User login accounts, which means no personalized content (everyone sees the same thing)
     * The &quot;social&quot; part of social media where you&#39;re sharing and interacting with other people (will be viewing only)
 
-####Assumptions and Dependencies
+###Assumptions and Dependencies
 
 * We are able to poll each of the selected services for sufficient content and supporting data pertaining to said 
 content so that we may formulate a scoring algorithm.
 * Major browsers will remain compatible with the product (and vice versa) for the duration of its operational lifespan.
 * Social media sources will remain responsive throughout the vast majority of the product&#39;s operational lifespan.
 
-##Use Cases
+#Use Cases
 
-###Use Case 1:
+##Use Case 1
 
 * **Identification** : Use case 1: _Find Top Stories_
 
@@ -92,7 +90,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
-###Use Case 2:
+##Use Case 2
 
 * **Identification** : Use case 2: _Read a Story_
 
@@ -114,7 +112,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
-###Use Case 3:
+##Use Case 3
 
 * **Identification** : Use Case 3: _Find Trending Stories_
 
@@ -136,7 +134,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
-###Use Case 4:
+##Use Case 4
 
 * **Identification** : Use Case 4: _Find Related Stories_
 
@@ -158,9 +156,9 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
-##Non-Functional Requirements
+#Non-Functional Requirements
 
-###**Performance Requirements** :
+##**Performance Requirements**
 
 * Pique must provide users with content access at a lower latency (from content creation to consumption) than accessing each individual social media site for the same trending content
 * Pique must be significantly easier to use than browsing multiple social media sites simultaneously
