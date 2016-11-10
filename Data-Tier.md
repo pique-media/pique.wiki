@@ -28,18 +28,41 @@ contained in its own buffer.
 
 Pique needs a way of sending these posts to the user's browser. Unfortunately, protobuf parsing tools can't distinguish 
 between individual elements in a bit stream, so the simplest way is to construct a second protobuf type, which contains 
-a list of *post* entities, which we've called **postlists**. Below is a diagram showing the relationship between the two, 
+a list of **post** entities, which we've called **postlists**. Below is a diagram showing the relationship between the two, 
 and the type of data we've chosen to store in a **post**.
 ![](http://i.imgur.com/GDuuVTI.png)
 
-Pique uses these protocol buffers not only as a method of storage, but also as serialized data served to the front-end. 
+Pique uses these protocol buffers not only as a method of storage, but can also use them as serialized data served to 
+the front-end or some other subsystem which needs to access the same data a user would. 
+
+##Abstraction in Data Storage and Transmission
+
 The implementation abstracts interaction with data stores, including the type of data that is stored. In the event that 
 we decide to swap out data stores, or the method in which we store data, we would simply need to write a new class with 
 the required methods to do so.
 
-The same can be said about serialization. If we want to return data in a different format, we simply need to edit our 
-data-serving controllers to accept a new `Content-Type` header type, and add a simple serializer class to translate the 
-stored data to the required data type.
+The same can be said about serialization. Pique currently serializes data to the front end in JSON format, but if we 
+want to return data in protobuf binary or a different format, we simply need to edit our data-serving controllers to 
+accept a new `Content-Type` header type, and add a simple serializer class to translate the stored data to the required 
+data type.
+
+###Serializer
+
+The `Serializer` Interface provides a template for what a serializer should do. In short, it should be able to process
+PostList objects, and translate them into a format for transmission to a browser or REST client. Currently, we have
+two separate implementations of `Serializer`.
+
+####BinarySerializer
+
+Originally, we had hoped to implement the front-end in such a way that it could deserialize posts from Protobuf binary 
+wire format. However, after further research into other developers' past experiences with using Protobuf for serving
+front-end (and much trial and error), we have decided not to serve the front-end using Protobuf wire format at this time.
+We've kept it in our implementation, as it may prove useful with further iterations of the product.
+
+####JsonSerializer
+
+`JsonSerializer` transforms PostLists into JavaScript Object Notation, using Google's [gson library](https://github.com/google/gson). 
+JSON is a natural choice for serving a JavaScript front-end.
 
 ##Redis
 Data is really cool. Fast data is even cooler. [Redis](http://redis.io/) is a **data cache** _(not database)_ that 
@@ -125,7 +148,7 @@ All classes that extend `AbstractDataAccess` must support the following methods:
      * @param post      Post object to be stored
      * @return length of list of posts under keyString after insertion of new post
      */
-    abstract public long addNewPost(String keyString, Post post);
+    abstract protected long addNewPost(String keyString, Post post);
 
     /**
      * Adds a series of posts to this data store's list of posts at a key, in order at the end of the queue.
@@ -135,7 +158,16 @@ All classes that extend `AbstractDataAccess` must support the following methods:
      * @param listOfPosts list of posts to append to value list at key
      * @return length of list of posts under keyString after insertion of new posts
      */
-    abstract public long addNewPosts(String keyString, List<Post> listOfPosts);
+    abstract protected long addNewPosts(String keyString, List<Post> listOfPosts);
+
+    /**
+     * Retrieves and removes post from the beginning of the queue at keyString in data store
+     * If key does not exist, or list is empty, returns the empty optional
+     *
+     * @param keyString string denoting key in data store
+     * @return The first element under keyString in data store, or the empty optional if not availalbe
+     */
+    abstract protected Optional<Post> popFirstPost(String keyString);
 
     /**
      * Adds a new postList entity to the beginning of this data store's list of postLists under a particular key.
@@ -145,7 +177,7 @@ All classes that extend `AbstractDataAccess` must support the following methods:
      * @param postList  postList entity to be entered at beginning of list under keyString
      * @return size of list at keyString after insertion of new postList
      */
-    abstract public long addNewPostList(String keyString, PostList postList);
+    abstract protected long addNewPostList(String keyString, PostList postList);
 
     /**
      * Retrieves all Posts under a particular keyString
@@ -153,34 +185,27 @@ All classes that extend `AbstractDataAccess` must support the following methods:
      * @param keyString string denoting key in data store
      * @return list of Posts at keyString; empty list if keyString does not exist in data store
      */
-    abstract public List<Post> getAllPosts(String keyString);
+    abstract protected List<Post> getAllPosts(String keyString);
 
     /**
-     * Retrieves and removes post from the beginning of the queue at keyString in data store
+     * Retrieves, but does not remove postList entity at specified index of the stack at keyString in data store
      * If key does not exist, or list is empty, returns the empty optional
      *
      * @param keyString string denoting key in data store
-     * @return The first element under keyString in data store, or the empty optional if not availalbe
-     */
-    abstract public Optional<Post> popOldestPost(String keyString);
-
-    /**
-     * Retrieves, but does not remove postList entity from the beginning of the stack at keyString in data store
-     * If key does not exist, or list is empty, returns the empty optional
-     *
-     * @param keyString string denoting key in data store
+     * @param index index of desired PostList under keyString in data store
      * @return The first element under keyString in data store, or the empty optional if not available
      */
-    abstract public Optional<PostList> peekAtPostList(String keyString);
+    abstract protected Optional<PostList> getPostList(String keyString, Integer index);
 
-    /*
-     * Retrieves, but does not remove all postLists under keyString in data store
-     * If key does not exist, or list is empty, returns an empty list
+    /**
+     * Deletes the first numPosts Posts under keyString. If numPosts is greater than the size of the list at keyString,
+     * size elements are cleared.
      *
      * @param keyString string denoting key in data store
-     * @return the list of all postList entities under keyString in data store
+     * @param numPosts  number of posts to be deleted from beginning of list at keyString
+     * @return string denoting status of trim operation
      */
-    abstract public List<PostList> getAllPostLists(String keyString);
+    abstract protected String deleteFirstNPosts(String keyString, Integer numPosts);
 
     /**
      * Returns the number of posts within a particular namespace within the data store. If namespace does not exist,
@@ -200,16 +225,21 @@ All classes that extend `AbstractDataAccess` must support the following methods:
      */
     abstract public List<String> getKeysInNameSpace(String nameSpace);
 
-    /**
-     * Deletes the first numPosts Posts under keyString. If numPosts is greater than the size of the list at keyString,
-     * size elements are cleared.
+    /*
+     * Retrieves, but does not remove all postLists under keyString in data store
+     * If key does not exist, or list is empty, returns an empty list
      *
      * @param keyString string denoting key in data store
-     * @param numPosts  number of posts to be deleted from beginning of list at keyString
-     * @return string denoting status of trim operation
+     * @return the list of all postList entities under keyString in data store
      */
-    abstract public String deleteFirstNPosts(String keyString, Integer numPosts);
+    abstract protected List<PostList> getAllPostLists(String keyString);
 ```
+
+Extensions of `AbstractDataAccess` provide an implementation of the data storage requirements with a specific method of
+storage and storage format. The `AbstractDataAccess` class then uses the public abstract methods provided by these 
+classes, and builds on the protected abstract methods to provide the full functionality the Pique backend requires. 
+These functionalities include, but are not limited to, namespace management, and special methods required by different
+Pique subsystems.
 
 ###RedisAccessObject
 
@@ -234,3 +264,5 @@ implemented.
 * _Thu. Nov. 3_: `getNumPostListsInNameSpace`, `getKeysInNameSpace`, `deleteFirstNPosts`, and `getAllPostLists` 
 Methods added to better serve functionality required by the sorting node, as per [Sorting Node Design](https://github.com/pique-media/pique/wiki/Sorting-Node).
 * _Mon. Nov. 7_: PostList expiry in Redis clarified.
+* _Wed. Nov. 9_: Change to JSON Serialization from Protobuf binary wire format, required methods for extensions of 
+`AbstractDataAccess`, namespace management change to `AbstractDataAccess`.
