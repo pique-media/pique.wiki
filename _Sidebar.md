@@ -14,6 +14,7 @@
 
 * [Data Tier](https://github.com/pique-media/pique/wiki/Data-Tier)
 * [Sorting Node](https://github.com/pique-media/pique/wiki/Sorting-Node)
+* [Data Collection](https://github.com/pique-media/pique/wiki/Data-Collection)
 
 ##Set-Up & Tools
 
