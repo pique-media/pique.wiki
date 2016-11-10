@@ -213,6 +213,7 @@ serialization later switched to JSON, but PostList Entities will still be used a
 * _Tue. Nov 1_: Reference to workflow specification in Test Plan Document
 * _Wed. Nov. 9_: Added updated class diagram
 
-#Design Changes and Rationale
-* See each of the *Detailed Design* Documents for more information about our design changes, and why we made those
+
+
+* See each of the **Detailed Design** Documents for more information about our design changes, and why we made those
 particular changes.
