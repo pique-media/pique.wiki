@@ -117,7 +117,7 @@ design of specific components, see the corresponding **Detailed Design** page.
 
 The class diagram for our system is shown here:
 
-[![](http://i.imgur.com/xhQncd8.png)](http://i.imgur.com/xhQncd8.png)
+[![](http://i.imgur.com/qGn6npH.png)](http://i.imgur.com/qGn6npH.png)
 
 \*\* _This will be extended with the implementation of additional features_
 
