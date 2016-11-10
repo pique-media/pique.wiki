@@ -37,7 +37,7 @@ The major components of our system are as follows:
 
 
 ## Components
-####Play   
+###Play   
 _https://www.playframework.com/_
 
 The web application is built using Play, an open source web application framework for Java and Scala. It is built on 
@@ -117,7 +117,7 @@ design of specific components, see the corresponding **Detailed Design** page.
 
 The class diagram for our system is shown here:
 
-![](http://i.imgur.com/xhQncd8.png)
+![](http://i.imgur.com/qGn6npH.png)
 
 \*\* _This will be extended with the implementation of additional features_
 
@@ -181,6 +181,29 @@ containing the particular hashtag.
 
 ##Expanded Posts View
 
-When a user clicks on a post to access it in more detail, the post expands on the right hand side of the window, and the remaining content is compressed to the left hand side of the window, as below:
+When a user clicks on a post to access it in more detail, the post expands on the right hand side of the window, and 
+the remaining content is compressed to the left hand side of the window, as below:
 
 ![](http://i.imgur.com/G5dp9zH.png)
+
+#Validation
+
+Validation is baked into every stage of the Pique engineering process. All documents created, design plans, and 
+implementations are peer-reviewed before a preliminary release and at every iteration. During this review process,
+the content developed is compared to the requirements of the user, as well as the requirements we have set out for the
+system in our *Requirements Vision and Scope* Document.
+
+When unsure about a particular design decision, we will verify our choices with potential users of the product, or 
+technical peers depending on the nature of the problem.
+
+As Pique development is iterative, prototypes will be produced throughout development. We can leverage these prototypes
+to test our design decisions with the user.
+
+Pique development follows a fairly strict feature branch workflow, with peer reviews at multiple steps of design and 
+implementation. For more information about this process, see the *Test Plan* document.
+
+
+#Changelog
+* _Sun. Oct. 20_: Validation Section added
+* _Tue. Nov 1: Reference to workflow specification in Test Plan Document
+* _Wed. Nov. 9_: Added updated class diagram

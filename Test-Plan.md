@@ -24,7 +24,7 @@ Hopefully receiving and using this feedback from our targeted user base during d
 
 ##
 
-# Non-functional Testing &amp; Results
+# Non-functional Testing & Results
 
 A list of the Pique's non-functional requirements, as outlined in our Requirements &amp; Use Cases document is listed below, followed by a test plan to address each.
 
