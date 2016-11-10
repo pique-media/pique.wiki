@@ -100,6 +100,9 @@ hashtag.
 The remaining information contained in a Post entity will be used by the front-end to display the content and related 
 information of the post among other posts.
 
+In order to serve data to the front end, Posts to be displayed on the front end will be stored in a PostList entity,
+which is simply a list of PostLists. This allows for a very simple paging mechanism when displaying continuous data.
+
 ##Protocol Buffers (Protobufs) 
 _https://developers.google.com/protocol-buffers/_
 
@@ -203,9 +206,11 @@ Pique development follows a fairly strict feature branch workflow, with peer rev
 implementation. For more information about this process, see the *Test Plan* document.
 
 
-#Changelog
+#Design Changes and Rationale
 * _Sun. Oct. 20_: Validation Section added
-* _Tue. Nov 1: Reference to workflow specification in Test Plan Document
+* _Mon. Oct. 28_: Notion of PostList Entities added to aid in protobuf deserialization on the front-end. (Protobuf 
+serialization later switched to JSON, but PostList Entities will still be used as a paging mechanism for the front end.)
+* _Tue. Nov 1_: Reference to workflow specification in Test Plan Document
 * _Wed. Nov. 9_: Added updated class diagram
 
 #Design Changes and Rationale
