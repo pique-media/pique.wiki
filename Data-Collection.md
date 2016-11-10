@@ -16,7 +16,7 @@ Each AbstractDataCollector represents an entity that queries a particular source
 that collects from that source.
 
 ##Class Diagram
-The data collection and source classes can be represented in the following class diagram:
+The data collection and source classes are represented in the following class diagram:
 [![](http://i.imgur.com/sVa14c9.png)](http://i.imgur.com/sVa14c9.png)
 
 #Responsibilities
