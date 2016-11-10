@@ -15,6 +15,10 @@ depending on if the source is being accessed through a java library or directly 
 Each AbstractDataCollector represents an entity that queries a particular source, and each DataCollectionRunner represents an autonomous entity
 that collects from that source.
 
+##Class Diagram
+The data collection and source classes can be represented in the following class diagram:
+[![](http://i.imgur.com/sVa14c9.png)](http://i.imgur.com/sVa14c9.png)
+
 #Responsibilities
 Each DataCollectionRunner is responsible for scheduling its requests to the API such that we operate at about 75% of the API's query limit.
 This level of operation was chosen such that we leave some room for testing (for example through Travis CI builds) while also running the server,

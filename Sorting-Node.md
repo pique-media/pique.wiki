@@ -36,7 +36,21 @@ is always the most recently created collection of objects to be displayed. In th
 be displayed (sorting node has not yet successfully run), an empty data set is returned, and the Controller is then
 responsible for informing the user of this particular state.
 
-#Filtering
+The relationships between the Sorting Node, Data collectors, Data Storage, and the overarching Content Controller class
+is displayed in the following class diagram:
+
+[![](http://i.imgur.com/cCxtsGd.png)](http://i.imgur.com/cCxtsGd.png)
+
+#Implementation
+
+The sorting node's current functionalities are shown in the following class diagram:
+
+[![](http://i.imgur.com/cCxtsGd.png)](http://i.imgur.com/cCxtsGd.png)
+
+These methods allow the sorting node to obtain data gathered by the collectors, process it in different ways according 
+to how we would like to present it to the user, and prepare the data for display on the front-end.
+
+##Filtering
 
 The sorting node provides some filtering above that which is performed by the data collectors.
 
@@ -52,3 +66,8 @@ interaction with Pique. The popularity score of the remaining posts may be adjus
 
 We plan on using a [Jaccard index](https://en.wikipedia.org/wiki/Jaccard_index) to determine similarity between specific
 fields within a post.
+
+#Design Changes and Rationale
+* _Mon. Nov. 3_: In order to save the sorting algorithm extra trouble of filtering posts that do not fit the description
+of what Pique should display to the user (not top content, not trending), a notion of a pre-filter within the data
+collection classes has been added.

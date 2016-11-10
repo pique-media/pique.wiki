@@ -64,6 +64,12 @@ We've kept it in our implementation, as it may prove useful with further iterati
 `JsonSerializer` transforms PostLists into JavaScript Object Notation, using Google's [gson library](https://github.com/google/gson). 
 JSON is a natural choice for serving a JavaScript front-end.
 
+####Class Diagram
+
+The following diagram shows the fields, methods, and relationships of all Serializer classes:
+
+[![](http://i.imgur.com/1f7U8EP.png)](http://i.imgur.com/1f7U8EP.png)
+
 ##Redis
 Data is really cool. Fast data is even cooler. [Redis](http://redis.io/) is a **data cache** _(not database)_ that 
 allows for blazingly fast data access, and what we've chosen to use to cache our data in Pique.
@@ -253,16 +259,26 @@ on memory on the same instance. This allows for quick and easy development and t
 an external data store. `InMemoryAccessObject` stores and serves information using `String` keys, mapped to `Lists` of
 `Post` or `PostList` objects.
 
-##Changelog
+###Class Diagram
+
+The following diagram shows all fields, methods, and relationships between the main Data Access Classes:
+
+[![](http://i.imgur.com/kHAlyd2.png)](http://i.imgur.com/kHAlyd2.png)
+
+##Design Changes and Rationale
 * _Wed. Oct. 26_: The original Data Tier Design & Implementation relied too heavily on the functionalities of Redis,
 and the specific data storage format of serialized `Post`/`Postlist` objects to Binary. Specific functionalities were
 changed so that the Pique backend deals only in mappings of String keys to Lists of `Post`/`Postlist` objects. This was
 designed such that should we change the format of data storage from binary (for example, possibly to JSON strings), 
 or storage service (as in the case of InMemory vs Redis), one class that extends `AbstractDataAccess` need only be
 implemented.
-* _Thu. Oct. 27_: Notion of a `serializer` added to serve data to the front end in different formats.
+* _Thu. Oct. 27_: Notion of a `serializer` added to serve data to the front end in different formats, and allow us to 
+easily change the format of this data.
 * _Thu. Nov. 3_: `getNumPostListsInNameSpace`, `getKeysInNameSpace`, `deleteFirstNPosts`, and `getAllPostLists` 
 Methods added to better serve functionality required by the sorting node, as per [Sorting Node Design](https://github.com/pique-media/pique/wiki/Sorting-Node).
 * _Mon. Nov. 7_: PostList expiry in Redis clarified.
-* _Wed. Nov. 9_: Change to JSON Serialization from Protobuf binary wire format, required methods for extensions of 
-`AbstractDataAccess`, namespace management change to `AbstractDataAccess`.
+* _Wed. Nov. 9_: Change to JSON Serialization from Protobuf binary wire format; implementation of deserialization has 
+proven to be superfluous for our purposes, and JSON is much easier to work with on the front-end. To aid in this, we 
+chose to use Google's gson to serialize PostList objects. Changed `AbstractDataAccess.popFirstPostList` to 
+`AbstractDataAccess.getPostList` to better serve front-end paging, moved namespace management responsibilities to 
+`AbstractDataAccess`, and refactored this class to serve namespaces.

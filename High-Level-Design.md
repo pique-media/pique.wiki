@@ -207,3 +207,7 @@ implementation. For more information about this process, see the *Test Plan* doc
 * _Sun. Oct. 20_: Validation Section added
 * _Tue. Nov 1: Reference to workflow specification in Test Plan Document
 * _Wed. Nov. 9_: Added updated class diagram
+
+#Design Changes and Rationale
+* See each of the *Detailed Design* Documents for more information about our design changes, and why we made those
+particular changes.
