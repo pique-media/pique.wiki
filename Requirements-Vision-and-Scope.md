@@ -67,7 +67,6 @@ content so that we may formulate a scoring algorithm.
 
 #Use Cases
 
-##
 ##Use Case 1
 
 * **Identification** : Use case 1: _Find Top Stories_
