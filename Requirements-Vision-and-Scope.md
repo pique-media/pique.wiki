@@ -67,6 +67,7 @@ content so that we may formulate a scoring algorithm.
 
 #Use Cases
 
+##
 ##Use Case 1
 
 * **Identification** : Use case 1: _Find Top Stories_
@@ -90,6 +91,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
+##
 ##Use Case 2
 
 * **Identification** : Use case 2: _Read a Story_
@@ -112,6 +114,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
+##
 ##Use Case 3
 
 * **Identification** : Use Case 3: _Find Trending Stories_
@@ -134,6 +137,7 @@ content so that we may formulate a scoring algorithm.
 
 * **Open Issues** : None
 
+##
 ##Use Case 4
 
 * **Identification** : Use Case 4: _Find Related Stories_
