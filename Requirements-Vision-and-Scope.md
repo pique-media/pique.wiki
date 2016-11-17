@@ -19,11 +19,11 @@ emerge and it becomes time consuming to keep up with them all individually.
 
 | For | Social media consumers |
 | --- | --- |
-| Who | Browse the Internet for stimulating content |
-| Our System | Is all software |
-| That | Pulls trending content from social sites through APIs and displays it |
-| Unlike | Hootsuite, Flipboard |
-| Our Product | Provides trending content from social media on aggregate; not just that which pertains to a particular brand (as Hootsuite does), and more than just trending news stories (as Flipboard does). |
+| who | browse the Internet for stimulating content |
+| our System | is all software |
+| that | pulls trending content from social sites through APIs and displays it |
+| unlike | Hootsuite, Flipboard |
+| our product | provides trending content from social media on aggregate; not just that which pertains to a particular brand (as Hootsuite does), and more than just trending news stories (as Flipboard does). |
 
 ### Users 
 Social media users who want to easily and quickly view the top trending public content each day across all major social 
@@ -33,8 +33,8 @@ navigate to different places.
 ### Feature List
 
 * Top and Trending public posts from Twitter, Imgur, and Reddit
-    * Top = most likes/shares/views
-    * Trending = quickly gaining likes/shares/views
+    * Top -- most likes, shares, and comments
+    * Trending -- quickly gaining likes, shares, and comments
 * Potentially top and trending public posts on Facebook and Instagram
 * Ability to sort by hashtags; to view other top content with that same tag
 * Filtering to remove too many repeated posts
@@ -53,9 +53,9 @@ limitations set by each of these APIs.
 * Features Included:
     * (see feature list)
 *  Features not Included:
-    * Native Mobile Application (web page only)
+    * Native Mobile Application (web application only)
     * User login accounts, which means no personalized content (everyone sees the same thing)
-    * The "social" part of social media where you're sharing and interacting with other people (will be viewing only)
+    * The "social" part of social media where you're sharing and interacting with other people (Pique is intended only for media consumption)
 
 ### Assumptions and Dependencies
 
@@ -68,7 +68,7 @@ content so that we may formulate a scoring algorithm.
 
 ## Use Case 1
 
-* **Identification:** Use case 1: _Find Top Stories_
+* **Identification:** Use case 1 -- _Find Top Stories_
 
 * **Primary Actor:** A web user who wants to view the top stories (stories with the most likes or shares) from social media sites
 
@@ -92,7 +92,7 @@ content so that we may formulate a scoring algorithm.
 ##
 ## Use Case 2
 
-* **Identification:** Use case 2: _Read a Story_
+* **Identification:** Use case 2 -- _Read a Story_
 
 * **Primary Actor:** A web user who wants to read a story previewed on the web page
 
@@ -115,7 +115,7 @@ content so that we may formulate a scoring algorithm.
 ##
 ## Use Case 3
 
-* **Identification:** Use Case 3: _Find Trending Stories_
+* **Identification:** Use Case 3 -- _Find Trending Stories_
 
 * **Primary Actor:** A web user who wants to view trending social media stories (stories that are gaining likes or shares quickly)
 
@@ -138,7 +138,7 @@ content so that we may formulate a scoring algorithm.
 ##
 ## Use Case 4
 
-* **Identification:** Use Case 4: _Find Related Stories_
+* **Identification:** Use Case 4 -- _Find Related Stories_
 
 * **Primary Actor:** A web user who wants to view all top or trending stories that have a specific hashtag
 
