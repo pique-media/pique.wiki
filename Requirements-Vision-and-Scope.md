@@ -36,10 +36,9 @@ having to navigate to different places.
 * Top and Trending public posts from Twitter, Imgur, and Reddit
     * Top -- most likes, shares, and comments
     * Trending -- quickly gaining likes, shares, and comments
-* Potentially top and trending public posts on Instagram
 * Ability to sort by hashtags; to search for content by a specific hashtag
 * Ability to search for similar posts containing the same hashtag
-* Filtering to remove too many repeated posts
+* Filtering of repeated posts
 
 ### Constraints
 
