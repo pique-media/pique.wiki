@@ -1,11 +1,11 @@
 # Product Vision Statement
 
 ## Motivation and Opportunity 
-The Pique web application will be an automated engine for trending web content, displaying the top content across 
-several platforms in one space. Pique will save users time and the users will know that they are able to keep up with 
-the current trending content from platforms on which they may not be active (Twitter, Reddit, and Imgur) with minimal 
-latency. This will be highly desirable as more social media platforms emerge and it becomes time consuming to 
-keep up with them all individually.
+The Pique web application will be an automated engine for trending web content, displaying the top content across several 
+platforms in one space. Pique will save users time and the users will know that they are able to keep up with the current 
+trending content from platforms on which they may not be active (Twitter, Reddit, and Imgur) with minimal latency. This 
+will be highly desirable as more social media platforms emerge and it becomes time consuming to keep up with them all 
+individually.
 
 ## Problem Statement
 
@@ -14,12 +14,14 @@ affects millennials and web-conscious professionals, the impact of which is wast
 repeated content. A successful solution would be a web or mobile application that automatically aggregates popular and 
 rapidly trending content and displays it in a collective space.
 
+<div style="page-break-after: always;"></div>
+
 ## Product Position Statement
 
 Designed for social media consumers who browse the internet for stimulating content, our system is software that pulls 
-top and trending content from social media sites via their respective APIs and displays it on aggregate. Unlike 
-Hootsuite or Flipboard, our product provides trending content from social media on aggregate; not just that which 
-pertains to a particular brand (as Hootsuite does), and more than just trending news stories (as Flipboard does).
+top and trending content from social media sites via their respective APIs and displays it on aggregate. Unlike Hootsuite 
+or Flipboard, our product provides trending content from social media on aggregate; not just that which pertains to a 
+particular brand (as Hootsuite does), and more than just trending news stories (as Flipboard does).
 
 ### User Demographics
 
@@ -66,32 +68,31 @@ content so that we may formulate a scoring algorithm.
 These browsers include Google Chrome, Mozilla Firefox, and Apple Safari.
 * Social media sources will remain responsive throughout the vast majority of the product's operational lifespan.
 
+<div style="page-break-after: always;"></div>
+
 # Use Cases
 
 This section outlines the main use cases of Pique. 
 
 For all use cases that display stories on aggregate, individual pages of up to 50 stories will load. An additional page 
-will be appended to the existing page(s) when the user reaches the bottom of the page. There is no option to filter 
-by content source, although this could be implemented as an extension of the basic functionality in the future.
+will be appended to the existing page(s) when the user reaches the bottom of the page. There is no option to filter by 
+content source, although this could be implemented as an extension of the basic functionality in the future.
 
 Each post will contain the post's text content if available, image content if available (or cover image if the post is 
-a collection of images), timestamp of content collection, alias of content creator, source platform information, 
-hashtags contained in the post, as well as the number of likes, comments, and shares (or equivalent metrics depending
-on the source).
+a collection of images), timestamp of content collection, alias of content creator, source platform information, hashtags 
+contained in the post, as well as the number of likes, comments, and shares (or equivalent metrics dependingon the source).
 
 ## Use Case 1
 
 * **Identification:** Use case 1 -- _Find Top Stories_
 
-* **Primary Actor:** A web user who wants to view the top stories (stories with the most likes or shares) from social 
-media sites.
+* **Primary Actor:** A web user who wants to view the top stories (stories with the most likes or shares) from social media sites.
 
 * **Stakeholders and Interests:** This would impact all users of this product, as this is one the main functionality of Pique.
 
 * **Preconditions:** None
 
-* **Postconditions:** After this use case, the main page of the website will display the current top stories from social 
-media sites.
+* **Postconditions:** After this use case, the main page of the website will display the current top stories from social media sites.
 
 * **Main Success Scenario:**
     1. The user accesses the Pique main page for the first time in a session, or accesses "Top" from the menu bar at any 
@@ -127,6 +128,8 @@ previously displayed stories.
     * The user Finds Related Stories (extension)
 
 * **Open Issues:** None
+
+<div style="page-break-after: always;"></div>
 
 ##
 ## Use Case 3
@@ -177,6 +180,7 @@ of the previously displayed content.
 
 * **Open Issues:** None
 
+<div style="page-break-after: always;"></div>
 
 ##
 ## Use Case 5
@@ -233,6 +237,8 @@ functionality, but likely most of them will.
 
 * **Open Issues:** None
 
+<div style="page-break-after: always;"></div>
+
 # Non-Functional Requirements
 
 ## Performance Requirements
@@ -241,11 +247,11 @@ functionality, but likely most of them will.
 creation on the source site to consumption by the Pique user) than accessing multiple social media sites for the same 
 top or trending content.
 * Pique must be significantly easier to use than browsing multiple social media sites either simultaneously or successively.
-* Database Access Object must be able to handle a load of up to 100,000 requests per second, in order to handle both a
+* Database Access Object must be able to handle a load of up to 100,000 requests per second, in order to handle both a 
 large number of users and simultaneous I/O associated with bulk data processing by the sorting node.
-* The Pique landing page must respond and load within 0.5 seconds of a request, barring latency due to legacy client hardware.
-This stems from the requirement that Pique must be fast and easy to use, in order to convince users to choose Pique over 
-browsing multiple social media platforms.
+* The Pique landing page must respond and load within 0.5 seconds of a request, barring latency due to legacy client 
+hardware. This stems from the requirement that Pique must be fast and easy to use, in order to convince users to choose 
+Pique over browsing multiple social media platforms.
 * The Pique data cache must not exceed a reasonable storage limit.
 
 ## Security Requirements
@@ -263,30 +269,38 @@ existing social media sources from Pique's lineup without major development effo
 * Pique source code will remain fully tested and maintainable with every release, ensured via peer code and test suite review.
 * Pique will remain intrinsically portable on the JVM.
 
+<div style="page-break-after: always;"></div>
+
 # Requirements Changes and Rationale
 
-* _Tue. Nov. 8_: Use case 4 _Find Stories with Top Hashtag_ upgraded from a potential feature to deliverable. Our
-modular and flexible design of the data tier allowed for relatively simple implementation of this feature, and we feel
-that it would be a particularly valuable feature for a subset of users.
+* _Thu. Nov. 3_: Reddit upgraded from a potential source to a confirmed source. At this stage, we were debating whether 
+we should include Facebook as a source (see below), but also understood that we should keep a diverse set of sources. 
+According to our findings, Reddit would be a good fit for the intended user base, and not too difficult to implement.
+
+* _Tue. Nov. 8_: Use case 4 _Find Stories with Top Hashtag_ upgraded from a potential feature to deliverable. Our modular 
+and flexible design of the data tier allowed for relatively simple implementation of this feature, and we feel that it 
+would be a particularly valuable feature for a subset of users.
 
 * _Mon. Nov. 14_: Facebook removed as a content source. This was done for the following reasons:
-    * The Facebook Graph API (v1.0) originally had the ability to obtain individual posts easily, but this has since
-    been removed. It would now be significantly more difficult to pull individual posts from user and group feeds. We have
-    discussed how this may be attained, but this task would require setting up special architecture to monitor specific
-    groups and popular users on Facebook, and grow this viewing network with a machine learning algorithm. Another possible
-    solution would be to provide user-specific content via user login, but this again would require further system
-    architecture, and would deviate from the purpose of Pique as a means of consuming top, publicly available data. Any
-    potential solutions were deemed too great a development effort for the product release timeline.
+    * The Facebook Graph API (v1.0) originally had the ability to obtain individual posts easily, but this has since 
+    been removed. It would now be significantly more difficult to pull individual posts from user and group feeds. We 
+    have discussed how this may be attained, but this task would require setting up special architecture to monitor 
+    specific groups and popular users on Facebook, and grow this viewing network with a machine learning algorithm. 
+    Another possible solution would be to provide user-specific content via user login, but this again would require 
+    further system architecture, and would deviate from the purpose of Pique as a means of consuming top, publicly 
+    available data. Any potential solutions were deemed too great a development effort for the product release timeline.
     * The proportion of viral original content (in more general terms, the content that Pique aims to show its users) 
-    posted on Facebook is much lower than that which is posted on other platforms, and a good portion of that information
-    is first posted on other sites focused on public content (such as Reddit, Imgur, or Twitter) and then later 
-    propagates to private social media (See [Lifespan and propagation of information in On-line Social Networks: a Case Study](https://arxiv.org/pdf/1403.1486.pdf)).
+    posted on Facebook is much lower than that which is posted on other platforms, and a good portion of that information 
+    is first posted on other sites focused on public content (such as Reddit, Imgur, or Twitter) and then later propagates 
+    to private social media (See [Lifespan and propagation of information in On-line Social Networks: a Case Study](https://arxiv.org/pdf/1403.1486.pdf)). 
     Thus, including Facebook would work against Pique's promise of minimizing latency between content creation and 
-    consumption, as a good portion of content gathered from Facebook would be outdated, and likely already gathered from
-    another source.
-    * There is increasing concern about 'echo chambers' in social media, most of which is directed at Facebook, whose
-    private platform and graph-centric approach to social media propagates the creation of these echo chambers. See [Echo 
-    Chambers on Facebook](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2795110) for more information, and _Research at Facebook_'s own [Exposure to Diverse Information at Facebook](https://research.facebook.com/blog/exposure-to-diverse-information-on-facebook/) 
-    for a contrasting viewpoint. This would work against the goal of having Pique serve a broad set of top and trending 
-    data.
-    
+    consumption, as a good portion of content gathered from Facebook would be outdated, and likely already gathered 
+    from another source.
+    * There is increasing concern about 'echo chambers' in social media, most of which is directed at Facebook, whose 
+    private platform and graph-centric approach to social media propagates the creation of these echo chambers. 
+    See [Echo Chambers on Facebook](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2795110) for more information, and 
+    _Research at Facebook_'s own [Exposure to Diverse Information at Facebook](https://research.facebook.com/blog/exposure-to-diverse-information-on-facebook/) 
+    for a contrasting viewpoint. This would work against the goal of having Pique serve a broad set of top and trending data.
+
+* _Tue. Nov. 15_: Imgur upgraded from a potential source to a confirmed source. After the removal of Facebook, we realized 
+that we needed to further diversify our sources, and Imgur was at the top of the list, both in terms of user base and ease of implementation.
