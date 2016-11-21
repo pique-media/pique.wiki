@@ -18,12 +18,46 @@ Environment variables are used for configuring data storage, external API access
 need to configure, but don't necessarily want to display on our public repository. If you need them (for grading of this
 project, for example) and we haven't supplied them, please ask!
 
-Expected environment variables can be found in the static class `app.services.PublicConstants`.
+## Application Environment Variables
+
+The following environment variables are required by the Pique application itself:
+
+* `runtime_env` - setting this to `production` will result in Pique using Redis as a data store. Any other field (or
+none) will result in Pique using its own 'in memory' data store.
+* `twitter4j_consumerKey` - Twitter API consumer key
+* `twitter4j_consumerSecret` - Twitter API consumer secret
+* `twitter4j_accessToken` - Twitter API access token
+* `twitter4j_accessTokenSecret` - Twitter API access secret
+
+When using Redis, the following variables are required:
+
+* `redis_url` - URL of Redis instance
+* `redis_port` - Port at `redis_url` on which Redis is listening
+
+## Production Environment Variables
+
+When running Pique in a production environment (Elastic Beanstalk), the following variables are required:
+
+* `http_port` - http port on which the load balancer listens
+* `app_secret` - Secret string (can be any string, but needs to be kept private as the application is not secure if public)
+
+## Test Environment Variables
+
+When _testing_ Redis, the following variables are required:
+
+* `data_source` - set to `redis` to enable Redis tests to run
 
 # Testing Pique
 
-Once you have the Activator executable set up, you should be able to run the tests using `activator test`. This does
+Once you have the Activator tool set up, you should be able to run the tests using `activator test`. This does
 require the environment variables mentioned above.
+
+# Deploying Pique
+
+Once you have the Activator tool set up, you should be able to create a deployable package using `activator dist` in 
+your command line. This will create a zip package in the `pique/target/universal/` directory that you can upload to an
+AWS ElasticBeanstalk application. This requires environment variables, as detailed in the **Environment Variables** 
+section.
 
 # Structure
 
