@@ -51,7 +51,7 @@ by a configurable threshold), as described in the Timing section above, and exit
 there are a sufficient number of posts to proccess, the Sorting node invokes a number of `Sorter` classes, which sort
 various content based on specific criteria. The relationship between the Sorting Node and these Sorters is shown below.
 
-[![](http://i.imgur.com/zf8kuuL.jpg)](http://i.imgur.com/zf8kuuL.jpg)
+[![](http://i.imgur.com/z2UlZhF.jpg)](http://i.imgur.com/z2UlZhF.jpg)
 
 The `SortingNode` class is responsible for calculating the popularity score of each new post before running each of the 
 different sort functionalities on the set of new posts (and in some cases, existing posts)by use of a `Calculator` object.
