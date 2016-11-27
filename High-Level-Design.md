@@ -114,6 +114,10 @@ XML. Extensible data structures are converted to binary data streams, allowing f
 transmission between components. Post entities will be stored in protobuf format throughout the Pique system.
 
 
+
+Pique takes most of its design from the Model-View-Controller design pattern, but also makes use of singletons, templates,
+builders, observers, data access objects, and possibly some others we may have forgotten about.
+
 #Medium-Grade Design
 
 This section outlines the details of each component of the Pique architecture in more detail. For an even more detailed
