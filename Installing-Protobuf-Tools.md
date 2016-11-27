@@ -4,7 +4,7 @@ The simplest way to install the protocol compiler (protoc) is to download a pre-
 Make sure to select the correct binary for your operating system and CPU architecture!
 
 Once you've installed protoc, you should then be able to install both protobuf-java and protobuf-js. 
-Note: Install version 3.x.x, as we will need to parse protobuf messages using javascript. Version 2.x.x does not support this.
+Note: Install version 3.x.x, as this is what the existing protobuf classes have been generated with.
 
 Installing protobuf-java requires the use of maven, with which you should be familiar from the jPacman assignments. 
 If you run into problems, it's likely due to file access permissions, as the compressed folder should contain everything 

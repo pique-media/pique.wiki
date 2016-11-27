@@ -151,7 +151,7 @@ The testing adequacy criterion were designed to maximize the efficiency and capa
 
 These tests will check that our APIs are correctly getting data.
 
-Getting Content from Facebook
+Getting Content from Reddit
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -161,6 +161,15 @@ Getting Content from Facebook
 | 4 | Can request certain post | Post ID | Post is retrieved |   |   |   |
 
 Getting Content from Twitter
+
+| Test # | Purpose | Input | Expected | Actual | P/F | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Can authenticate | Oauth credentials | Authentication successful |   |   |   |
+| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format |   |   |   |
+| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier |   |   |   |
+| 4 | Can request certain post | Post ID | Post is retrieved |   |   |   |
+
+Getting Content from Imgur
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |

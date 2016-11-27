@@ -92,7 +92,8 @@ Redis, and the value list formulates the queue. The sorting node then consumes t
 as shown below.
 ![](http://i.imgur.com/Cj2Fb9P.png)
 It's important to note that the set of source content queues is arbitrarily large, and that _facebook_, _twitter_, 
-and _reddit_ are used here for example.
+and _reddit_ are used here for example. For the final deliverable, we will have Twitter, Reddit, and Imgur implemented. 
+See our **Requirements** document for more details.
 
 The sorting node creates **postList** entities, which end up being the list of content the viewer sees at the front-end. 
 Each **postList** is loaded into the _front_ of the list corresponding to a particular Redis key (again, with a 

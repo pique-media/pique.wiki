@@ -21,7 +21,8 @@ is populated asynchronously by a Pipe and Filter sub-architecture.
 
 **Controller:** Processes input and translates into commands for either the model or view
 
-![](http://i.imgur.com/JFSxnLY.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/MVC-Process.svg/200px-MVC-Process.svg.png)
+[Image source](https://en.wikipedia.org/wiki/User:RegisFrey)
 
 https://developer.chrome.com/apps/app_frameworks
 
@@ -33,20 +34,20 @@ The major components of our system are as follows:
 1. Website to display top and trending social media posts
 2. Backend that organizes the posts and serves curated content
 3. Data cache to hold streams of recent post data and queues of sorted data
-4. Data collectors that gather posts from major social media sites via their APIs (Facebook, Twitter, etc.)
+4. Data collectors that gather posts from major social media sites via their APIs (Twitter, Reddit, Imgur, etc.)
 
 
 ## Components
-###Play   
+### Play   
 _https://www.playframework.com/_
 
 The web application is built using Play, an open source web application framework for Java and Scala. It is built on 
 top of Akka, a framework built around using high level abstractions and having high fault tolerance. Play extends this 
 to the web application domain to focus on making lightweight and stateless web applications that are easily changeable 
 and adaptable. Play features RESTful API hosting, website templating in Scala (via the Twirl Template Engine), MVC 
-application model, and &#39;services,&#39; Play&#39;s version of always-on worker processes.
+application model, and _"services"_ Play's version of always-on worker processes.
 
-###Redis  
+### Redis  
 _http://redis.io/_
 
 Redis is an open-source on-memory data structure store, which can be used as a database, cache, or message store. It 
@@ -54,25 +55,27 @@ supports automatic eviction (Least Recently Used), persistence to disk, automati
 time-to-live, multiple queue streams, and the ability to publish or subscribe to specific streams. Open-source libraries 
 exist to interface with Redis in multiple languages, including Java and Scala.
 
-###External APIs 
-_https://developers.facebook.com/        https://dev.twitter.com/rest/public_
+### External APIs 
+_https://api.imgur.com/_        _https://dev.twitter.com/rest/public_       _https://www.reddit.com/dev/api/_
 
-The data for our system is provided by other social media applications such as Facebook and Twitter. APIs for these 
+The data for our system is provided by other social media applications such as Imgur, Reddi, and Twitter. APIs for these 
 platforms tend are RESTful interfaces that allow us to query for publicly available posts and their related information. 
-Other additional social media sources may have non-REST APIs and should be supported by our system&#39;s generic types 
+Other additional social media sources may have non-REST APIs and should be supported by our system's generic types 
 if needed.
 
-###Bootstrap  
-_https://http://getbootstrap.com/_
+### Bootstrap  
+_http://getbootstrap.com/_
 
 Bootstrap is a front-end framework for HTTP, CSS, and JavaScript designed to streamline front-end development. It boasts 
 dynamically adjusted layout, making web applications responsive to the client device&#39;s characteristics.
 
-###Docker  
-_https://www.docker.com/_
+### Amazon Web Services (AWS)
+_https://aws.amazon.com/_
 
-Docker is a software containerization platform built for automation of development on linux platforms. It will allow us 
-to deploy Pique components quickly and easily.
+Amazon Web Services provides a variety of cloud-based services to fulfill a variety of computing needs. We'll be using 
+AWS' Elastic Beanstalk application hosting service. This will allow us to host Pique on a remote server for use by all 
+users. Elastic Beanstalk also provides one-step deployment, which we can combine with Play's one-step build process for 
+easy deployment to production.
 
 # Data
 
@@ -82,16 +85,16 @@ Entity-Relationship model, as follows:
 ![](http://i.imgur.com/u0M1peV.png)
 
 The non-relational nature of Redis allows for any Post entity to be stored in one or more channels of data, as we see 
-fit. More information about the structure of these data channels is found in &#39;Detailed Design.&#39; A unique 
+fit. More information about the structure of these data channels is found in "Detailed Design." A unique 
 identifier will be associated with each entity.
 
-Since a Post entity could come from any one of Facebook, Twitter, or another social media site, we shall use 
+Since a Post entity could come from any one of Twitter, Reddit, or Imgur,  we shall use 
 'likes,' 'shares,' and 'comments' as generic terms for user interactions with a post, even though — for example — on 
-Twitter they may be called &quot;favorites,&quot; &quot;retweets,&quot; and &quot;comments&quot; instead.
+Twitter they may be called "favorites," "retweets," and "comments" instead.
 
 Posts that have been gathered but not yet stored will not yet contain a popularity score or popularity velocity. The 
 number of comments, shares, likes, and timestamp (of content creation) will be used to create a popularity score, which 
-will allow us to sort top posts. Evaluating a post&#39;s popularity score over time will yield a popularity velocity, 
+will allow us to sort top posts. Evaluating a post's popularity score over time will yield a popularity velocity, 
 which can be used to sort trending posts.
 
 Sorted Posts containing popular hashtags will be cached separately by hashtag, allowing users to search for posts by 
@@ -114,25 +117,25 @@ transmission between components. Post entities will be stored in protobuf format
 #Medium-Grade Design
 
 This section outlines the details of each component of the Pique architecture in more detail. For an even more detailed
-design of specific components, see the corresponding **Detailed Design** page.
+design of specific components, see the corresponding **Detailed Design** section.
 
 ##Class Diagram
 
 The class diagram for our system is shown here:
 
-[![](http://i.imgur.com/qGn6npH.png)](http://i.imgur.com/qGn6npH.png)
+[![](http://i.imgur.com/JyxIknB.jpg)](http://i.imgur.com/JyxIknB.jpg)
 
 \*\* _This will be extended with the implementation of additional features_
 
 ##Components
 
-A descripton of how each component will fit into the system, and some information about its responsibilities within the
+A description of how each component will fit into the system, and some information about its responsibilities within the
 Pique architecture.
 
 ###Data Consumer
 
 There will be a class that will communicate with each of the external social media APIs to fetch new data. We are 
-planning on implementing basic functionality to consume content from Facebook and Twitter, but a general class 
+planning on implementing basic functionality to consume content from Twitter, Reddit, and Imgur, but a general class 
 structure will allow us to extend to other services in the future.
 
 ###Redis

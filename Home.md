@@ -9,7 +9,8 @@ For some help with the tools we've used in building Pique, see the pages under *
 
 ##Project Status
 Pique Development is in full swing! Expect rapid iteration, with code and documentation changing regularly until 
-mid-December 2016.
+early December 2016.
 
-Currently, we have data being collected from Twitter, sorted by top content, and displayed on the front end. We are 
-addressing both implementation of core features on the back-end, and designing iterative front-end working prototypes.
+Currently, we have data being collected from Twitter, Reddit, and Imgur, sorted by top, trending, and individual hashtag, 
+and displayed on the front end. We are addressing both implementation of core features on the back-end, and designing 
+iterative front-end working prototypes.
