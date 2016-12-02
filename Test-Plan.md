@@ -269,31 +269,47 @@ Identifying and Sorting Top Posts
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Data from multiple sources is sorted correctly according to score | Posts to be sorted | Posts are sorted in descending order by popularity score |   |   |   |
-| 2 | Sorted data is stored back in the data tier | Posts to store | The posts are put correctly back into the data tier |   |   |   |
+| 1 | Data from multiple sources is sorted correctly according to score | Posts to be sorted | Posts are sorted in descending order by popularity score | Posts are sorted in descending order by popularity score  | P |   |
+| 2 | Sorted data is stored back in the data tier | Posts to store | The posts are put correctly back into the data tier | The posts are put correctly back into the data tier | P |   |
+| 3 | Data below top popularity threshold is filtered out | Posts to be sorted with zero sum of comments, shares, and likes | empty list | empty list | P |  |
+| 4 | Sorted data contains posts with popularity score greater than threshold | Posts to be sorted | List of sorted posts contains only posts with popularity score greater than threshold | List of sorted posts contains only posts with popularity score greater than threshold | P |  |
 
 Identifying and Sorting Trending Posts
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Data from multiple sources is sorted correctly according to velocity | Posted to be sorted | Posts are sorted in descending order by popularity velocity |   |   |   |
-| 2 | Sorted data is stored back in the data tier | Posts to store | The posts are put correctly back into the data tier |   |   |   |
+| 1 | Data from multiple sources is sorted correctly according to velocity | Posts to be sorted | Posts are sorted in descending order by popularity velocity | Posts are sorted in descending order by popularity velocity | P |   |
+| 2 | Sorted data is stored back in the data tier | Posts to store | The posts are put correctly back into the data tier | The posts are put correctly back into the data tier | P |   |
+| 3 | Run trending sorter on empty input | empty list | no posts | no posts | P |  |
 
-
-Identifying and Sorting Posts containing Top Hashtags
+Identifying and Sorting Posts by Hashtags
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Find posts with hashtag | Hashtag | All posts in the data tier that contain that hashtag are returned |   |   |   |
+| 1 | Hashtag sorter sorts posts by hashtags | posts to be sorted | Posts from multiple sources are sorted into respective hashtag channels | Posts from multiple sources are sorted into respective hashtag channels | P |  |
+| 2 | Hashtag sorter sorts posts by hashtags on empty input | empty list | Posts from multiple sources are sorted into respective hashtag channels | Posts from multiple sources are sorted into respective hashtag channels | P |  |
+| 3 | Store posts under hashtag channels | Map of sorted posts | postLists stored under hashtag channels | postLists stored under hashtag channels | P |  |
+| 4 | Store empty map of posts | empty map of posts | no posts sorted in hashtag channels | no posts sorted in hashtag channels | P |  |
 
 Identifying and Sorting Top Hashtags
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Identify hashtag trends | List of Posts | The top X hashtags are identified |   |   |   |
-| 2 | Get top posts for a hashtag | Hashtag | The top posts with that hashtag are returned |   |   |   |
-| 3 | Get trending posts for a hashtag | Hashtag | The most trending posts with that hashtag are returned |   |   |   |
+| 1 | Identify hashtag trends from stored hashtags | null | The top X hashtags are identified and sorted | The top X hashtags are identified and sorted | P |   |
+| 2 | Identify hashtag trends from stored hashtags | empty list | The top X hashtags are identified and sorted | The top X hashtags are identified and sorted | P |   |
+| 3 | Identify hashtag trends from specified hashtags | list of hashtags | The top X hashtags of those specified are identified and sorted | The top X hashtags are identified and sorted | P |   |
+| 4 | Identify hashtag trends with no stored hashtags | null | empty list | empty list | P |  |
+| 5 | Identify hashtag trends with no stored hashtags | empty list | empty list | empty list | P |  |
+| 6 | Load top hashtags with none currently stored | list of top hashtags | new list is loaded in data store | new list is loaded in data store | P |  |
+| 7 | Load top hashtags | list of top hashtags | new list replaces old list | new list replaces old list | P |  |
+| 8 | Load top hashtags with empty input | empty list | old list is cleared | old list is cleared | P |  |
 
+Running the sorting node
+
+| Test # | Purpose | Input | Expected | Actual | P/F | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Run the sorting node in full | none (posts exist in source namespace) | pages exist in stringlist, hashtag, and display namespaces | pages exist in stringlist, hashtag, and display namespaces | P |  |
+| 2 | Run the sorting node with number of available posts under threshold | none | sorting node exits and does not sort anything | sorting node exits and does not sort anything | P |  |
 
 Calculating Popularity Score
 
@@ -322,18 +338,42 @@ Preparing data for use by or produced from sorter classes
 ## Testing for Storing Data
 
 These tests will check that our post data is getting correctly stored to and served from Redis and its in-memory variant.
+This set of tests is run on both the Redis access object and the In Memory Access Object.
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 |  |  |  |  |  |  |
-| 2 |  |  |  |  |  |  |
-| 3 |  |  |  |  |  |  |
-| 4 |  |  |  |  |  |  |
-| 5 |  |  |  |  |  |  |
-| 6 |  |  |  |  |  |  |
-| 7 |  |  |  |  |  |  |
-| 8 |  |  |  |  |  |  |
-
+| 1 | Add Post to empty channel | post | post is added to channel | post is added to channel | P |  |
+| 2 | Add Post to nonempty channel | post | post is added to channel | post is added to channel | P |  |
+| 3 | Add Posts to empty channel | list of posts | list of posts is added to channel | list of posts is added to channel | P |  |
+| 4 | Add Posts to nonempty channel | list of posts | list of posts is added to channel | list of posts is added to channel | P |  |
+| 5 | Pop Post from empty channel | channel name | empty optional | empty optional | P |  |
+| 6 | Pop Post from nonempty channel | channel name | post at front of channel is returned and now removed | post at front of channel is returned and now removed | P |  |
+| 7 | Add Lists of Posts to empty channel| lists of posts | lists are added to channel in order | lists are added to channel in order | P |  |
+| 8 | Check that posts are added in correct order | posts | posts are added to channel in order | posts are added to channel in order | P |  |
+| 9 | Get empty list of posts | channel name | empty list | empty list | P |  |
+| 10 | Get list of posts | channel name | list of posts | list of posts | P |  |
+| 11 | Peek at empty post list | channel name | empty optional | empty optional | P |  |
+| 12 | Peek at post list | channel name | post at front is returned, not removed | post at front is returned, not removed | P |  |
+| 13 | Add display postlist to empty channel | channel name, display postlist | postlist is added to channel | postlist is added to channel | P |  |
+| 14 | Add display postlist to channel | channel name, display postlist | postlist is added to channel | postlist is added to channel | P |  |
+| 15 | Add hashtag postlist to empty channel | channel name, display postlist | postlist is added to channel | postlist is added to channel | P |  |
+| 16 | Add hashtag postlist to channel | channel name, display postlist |postlist is added to channel  | postlist is added to channel | P |  |
+| 17 | Get postlist out of current bounds | channel name, index out of bounds | empty optional | empty optional | P |  |
+| 18 | Get number of postlists in empty namespace | namespace | no postlists | no postlists | P |  |
+| 19 | Get number of postlists in namespace | namespace | number of postlists in that namespace | number of postlists in that namespace | P |  |
+| 20 | Get keys in namespace | namespace | number of keys in that namespace | number of keys in that namespace | P |  |
+| 21 | Get keys in empty namespace | namespace | number of keys in that namespace | number of keys in that namespace | P |  |
+| 22 | Delete N posts from list of posts | channel name, number of posts to be deleted | first N posts deleted | first N posts deleted | P |  |
+| 23 | Delete N posts from empty list of posts | channel name, number of posts to be deleted | no posts deleted | no posts deleted | P |  |
+| 24 | Delete N > size posts from list of posts | channel name, number of posts to be deleted | all available posts deleted | all available posts deleted | P |  |
+| 25 | Delete 0 posts from list of posts | channel name, number of posts to be deleted (0) | no posts deleted | no posts deleted | P |  |
+| 26 | Verify that post lists expire | post lists greater than number of allowed postlists | only newest max number of postlists remain | only newest max number of postlists remain | P/**D** | **D**eprecated due to long runtime in test enviroment |
+| 27 | Add new hashtag post lists | channel name, post lists | postlists stored under channel name | postlists stored under channel name | P |  |
+| 28 | Replace hashtag post lists | channel name, post lists | postlists replace existing post lists | postlists replace existing post lists | P |  |
+| 29 | Replace hashtag post lists with empty list | channel name, empty list | no postlists remain in that hashtag channel | no postlists remain in that hashtag channel | P |  |
+| 30 | Add new top hashtag list | channel name, list of top hashtags | list of top hashtags added to channel | list of top hashtags added to channel | P |  |
+| 31 | Replace top hashtag list | channel name, list of top hashtags | list of top hashtags replaces old list of top hashtags | list of top hashtags replaces old list of top hashtags | P |  |
+| 32 | Replace top hashtag list with empty list | channel name, empty list | list of top hashtags is deleted | list of top hashtags is deleted | P |  |
 
 ## Testing for Parsing and Displaying Data
 
