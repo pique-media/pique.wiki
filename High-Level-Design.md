@@ -158,8 +158,8 @@ available popularity metrics, or by a specific hashtag keyword.
 
 ###Backend API
 
-A class containing basic functionality to mediate between the front-end and Redis server and fetch post data when 
-requested.
+A simple RESTful API to mediate between the front-end and Redis server and fetch post data when 
+requested. This is provided through the Play framework.
 
 ###Website UI
 
