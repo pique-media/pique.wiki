@@ -236,29 +236,28 @@ Getting Content from Reddit
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Can authenticate | Oauth credentials | Authentication successful |   |   |   |
-| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format |   |   |   |
-| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier |   |   |   |
-| 4 | Can request certain post | Post ID | Post is retrieved |   |   |   |
+| 1 | Can authenticate | Oauth credentials | Authentication successful | Authentication successful | P |   |
+| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format | Content is retrieved and parsed into our format | P |   |
+| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier | Posts are successfully added into the data tier | P |   |
+| 4 | Can request certain post | Post ID | Post is retrieved | Post is retrieved | P |   |
 
 Getting Content from Twitter
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Can authenticate | Oauth credentials | Authentication successful |   |   |   |
-| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format |   |   |   |
-| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier |   |   |   |
-| 4 | Can request certain post | Post ID | Post is retrieved |   |   |   |
+| 1 | Can authenticate | Oauth credentials | Authentication successful | Authentication successful | P |   |
+| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format | Content is retrieved and parsed into our format | P |   |
+| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier | Posts are successfully added into the data tier | P |   |
+| 4 | Can request certain post | Post ID | Post is retrieved | Post is retrieved | P |   |
 
 Getting Content from Imgur
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Can authenticate | Oauth credentials | Authentication successful |   |   |   |
-| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format |   |   |   |
-| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier |   |   |   |
-| 4 | Can request certain post | Post ID | Post is retrieved |   |   |   |
-
+| 1 | Can authenticate | Oauth credentials | Authentication successful | Authentication successful | P |   |
+| 2 | Can retrieve bulk content | N/A | Content is retrieved and parsed into our format | Content is retrieved and parsed into our format | P |   |
+| 3 | Can store content retrieved | N/A | Posts are successfully added into the data tier | Posts are successfully added into the data tier | P |   |
+| 4 | Can request certain post | Post ID | Post is retrieved | Post is retrieved | P |   |
 
 
 ## Testing for Sorting Posts
@@ -383,8 +382,8 @@ These tests will check that our post data is getting correctly received from Red
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Posts are correctly retrieved | N/A | Post object is correctly retrieved |   |   |   |
-| 2 | Posts are correctly parsed | N/A | A parsed object's fields are all correct |   |   |   |
+| 1 | Posts are correctly retrieved | N/A | Post object is correctly retrieved | Post object is correctly retrieved | P |   |
+| 2 | Posts are correctly parsed | N/A | A parsed object's fields are all correct | A parsed object's fields are all correct | P |   |
 
 ## UI Testing
 
@@ -392,8 +391,8 @@ These tests will check that our UI is working correctly.
 
 | Test # | Purpose | Input | Expected | Actual | P/F | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Clicking on a post opens expanded view | Click on post | The post opens in expanded view |   |   |   |
-| 2 | Can click a hashtag to see more of that topic | Click on hashtag | Posts matching that particular hashtag are now shown |   |   |   |
-| 3 | Can search a hashtag to see more of that topic | Search a tag in the search bar | Posts matching that particular hashtag are now shown |   |   |   |
-| 4 | Can sort by top scoring | Click "Top" | Posts are shown and ordered in decreasing popularity score |   |   |   |
-| 5 | Can sort by fastest rising score | Click "Trending" | Posts are shown and ordered in decreasing popularity velocity |   |   |   |
+| 1 | Clicking on a post opens expanded view | Click on post | The post opens in expanded view | The post opens in expanded view | P |   |
+| 2 | Can click a hashtag to see more of that topic | Click on hashtag | Posts matching that particular hashtag are now shown | Posts matching that particular hashtag are now shown | P |   |
+| 3 | Can search a hashtag to see more of that topic | Search a tag in the search bar | Posts matching that particular hashtag are now shown | Posts matching that particular hashtag are now shown | P |   |
+| 4 | Can sort by top scoring | Click "Top" | Posts are shown and ordered in decreasing popularity score | Posts are shown and ordered in decreasing popularity score | P |   |
+| 5 | Can sort by fastest rising score | Click "Trending" | Posts are shown and ordered in decreasing popularity velocity | Posts are shown and ordered in decreasing popularity velocity | P |   |
