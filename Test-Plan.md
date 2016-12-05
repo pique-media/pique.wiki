@@ -322,9 +322,9 @@ Calculating Popularity Score & Velocity
 | 5 | Calculate popularity score of post past upper bound | Post with comments, likes, shares, all set to integer max value | Post has been rebuilt, now with popularity score bounded to integer max value | Post has been rebuilt, now with popularity score bounded to integer max value | P |  |
 | 6 | Calculate popularity score of all posts in list | List of posts without popularity scores | Each post has been rebuilt, now with a popularity score | Each post has been rebuilt, now with a popularity score | P |  |
 | 7 | Calculate popularity score of all posts in empty list | empty list of posts | empty list of posts | empty list of posts | P |  |
-| 8 | Calculate popularity velocity of a post and rebuild | Two posts, with the newer having a higher popularity score | New post has positive popularity velocity with correct magnitude | Positive popularity velocity with correct magnitude | P | --- |
-| 9 | Calculate popularity velocity of a post and rebuild | Two posts, with the newer having a lower popularity score | New post has negative popularity velocity with correct magnitude | Negative popularity velocity with correct magnitude | P | --- |
-| 10 | Calculate popularity velocity of a post and rebuild | Two posts with the same popularity score | New post has popularity velocity of 0 | New post has popularity velocity of 0 | P | --- |
+| 8 | Calculate popularity velocity of a post and rebuild | Two posts, with the newer having a higher popularity score | New post has positive popularity velocity with correct magnitude | Positive popularity velocity with correct magnitude | P |  |
+| 9 | Calculate popularity velocity of a post and rebuild | Two posts, with the newer having a lower popularity score | New post has negative popularity velocity with correct magnitude | Negative popularity velocity with correct magnitude | P | |
+| 10 | Calculate popularity velocity of a post and rebuild | Two posts with the same popularity score | New post has popularity velocity of 0 | New post has popularity velocity of 0 | P | |
 
 Preparing data for use by or produced from sorter classes
 
